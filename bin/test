@@ -85,3 +85,5 @@ run_and_succeed_with_output   186276      day01a/out/day01a   day01a/input/examp
 run_and_succeed_with_output   82169685    day01a/out/day01a   day01a/input/input.txt
 run_and_succeed_with_output   193050      day01b/out/day01b   day01b/input/example.txt
 run_and_succeed_with_output   201179790   day01b/out/day01b   day01b/input/input.txt
+run_and_succeed_with_output   16          day02a/out/day02a   day02a/input/example.txt
+run_and_succeed_with_output   3544        day02a/out/day02a   day02a/input/input.txt
