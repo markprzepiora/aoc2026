@@ -94,12 +94,16 @@ report() {
 }
 
 find . -mindepth 1 -maxdepth 1 -type d -name 'day*' | while read dir; do
-    (cd "$dir" && make -s)
-done
+    (cd "$dir" && make -s) || {
+        echo "ERROR: Failed to compile: cd $dir && make -s"
+        exit 1
+    }
+done || exit 1
 
 run_and_succeed_with_expected_outputs day01a/out/day01a day01a/input/*.txt
 run_and_succeed_with_expected_outputs day01b/out/day01b day01b/input/*.txt
 run_and_succeed_with_expected_outputs day02a/out/day02a day02a/input/*.txt
 run_and_succeed_with_expected_outputs day02b/out/day02b day02b/input/*.txt
 run_and_succeed_with_expected_outputs day03a/out/day03a day03a/input/*.txt
+run_and_succeed_with_expected_outputs day03b/out/day03b day03b/input/*.txt
 report
