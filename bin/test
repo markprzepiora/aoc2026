@@ -7,12 +7,22 @@ readonly PROGDIR=$(cd "${0%/*}" && pwd)
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
 NC='\033[0m' # No Color
+
+write_missing=false
+while getopts "w" opt; do
+    case "$opt" in
+        w) write_missing=true ;;
+        *) printf "Usage: %s [-w]\n" "$0" >&2; exit 2 ;;
+    esac
+done
 
 cd "${PROGDIR}/.."
 
 assertions_count=0
 failures_count=0
+warnings_count=0
 
 add_assertion() {
     assertions_count=$((assertions_count + 1))
@@ -20,6 +30,10 @@ add_assertion() {
 
 add_failure() {
     failures_count=$((failures_count + 1))
+}
+
+add_warning() {
+    warnings_count=$((warnings_count + 1))
 }
 
 run() {
@@ -42,8 +56,24 @@ run_and_succeed_with_expected_output() {
     local executable="$1"
     local input_file="$2"
     local expected_output_file="$2".expected
-    local expected_output=$(<"$expected_output_file")
-    run_and_succeed_with_output "$expected_output" "$executable" "$input_file"
+    if [[ -f "$expected_output_file" ]]; then
+        local expected_output=$(<"$expected_output_file")
+        run_and_succeed_with_output "$expected_output" "$executable" "$input_file"
+    else
+        run "$executable" "$input_file"
+        assert_success
+        if [[ $code -eq 0 ]]; then
+            if [[ "$write_missing" == true ]]; then
+                printf "%s\n" "$out" > "$expected_output_file"
+                printf "\nRUNNING: %s\n" "${running_cmd}"
+                printf "  ${GREEN}WROTE:${NC} '%s' to %s\n" "$out" "$expected_output_file"
+            else
+                printf "\nRUNNING: %s\n" "${running_cmd}"
+                printf "   ${YELLOW}WARN:${NC} No expected value but got '%s'\n" "$out"
+                add_warning
+            fi
+        fi
+    fi
 }
 
 run_and_succeed_with_expected_outputs() {
@@ -84,11 +114,26 @@ assert_success() {
 }
 
 report() {
-    if [[ $failures_count -eq 0 ]]; then
+    local warn_suffix=""
+    if [[ $warnings_count -gt 0 ]]; then
+        warn_suffix=", ${warnings_count} warning(s)"
+    fi
+
+    if [[ $failures_count -gt 0 ]]; then
+        printf "\n\nFinished: ${RED}%d assertions, %d failure(s)%s${NC}\n" "$assertions_count" "$failures_count" "$warn_suffix"
+    elif [[ $warnings_count -gt 0 ]]; then
+        printf "\n\nFinished: ${YELLOW}%d assertions, 0 failures%s${NC}\n" "$assertions_count" "$warn_suffix"
+    else
         printf "\n\nFinished: ${GREEN}%d assertions, 0 failures${NC}\n" "$assertions_count"
+    fi
+
+    if [[ $warnings_count -gt 0 ]]; then
+        printf "Hint: re-run 'bin/test -w' to write the missing expected values\n"
+    fi
+
+    if [[ $failures_count -eq 0 ]]; then
         exit 0
     else
-        printf "\n\nFinished: ${RED}%d assertions, %d failure(s)${NC}\n" "$assertions_count" "$failures_count"
         exit 1
     fi
 }
