@@ -21,11 +21,6 @@ PatternChar :: union {
 
 Pattern :: []PatternChar
 
-Instruction :: struct {
-	chars: [MAX_PATTERN_LEN]Color,
-	len:   int,
-}
-
 main :: proc() {
 	data := data_from_args()
 	defer delete(data)

@@ -3,9 +3,6 @@ package main
 import "core:fmt"
 import "core:os"
 import "core:slice"
-import "core:strings"
-
-MAX_PATTERN_LEN :: 10
 
 Color :: enum {
 	R,
@@ -21,11 +18,6 @@ PatternChar :: union {
 }
 
 Pattern :: []PatternChar
-
-Instruction :: struct {
-	chars: [MAX_PATTERN_LEN]Color,
-	len:   int,
-}
 
 main :: proc() {
 	data := data_from_args()
