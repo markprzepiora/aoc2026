@@ -153,4 +153,5 @@ run_and_succeed_with_expected_outputs day03a/out/day03a day03a/input/*.txt
 run_and_succeed_with_expected_outputs day03b/out/day03b day03b/input/*.txt
 run_and_succeed_with_expected_outputs day04a/out/day04a day04a/input/*.txt
 run_and_succeed_with_expected_outputs day04b/out/day04b day04b/input/*.txt
+run_and_succeed_with_expected_outputs day05a/out/day05a day05a/input/*.txt
 report
