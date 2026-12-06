@@ -155,4 +155,5 @@ run_and_succeed_with_expected_outputs day04a/out/day04a day04a/input/*.txt
 run_and_succeed_with_expected_outputs day04b/out/day04b day04b/input/*.txt
 run_and_succeed_with_expected_outputs day05a/out/day05a day05a/input/*.txt
 run_and_succeed_with_expected_outputs day05b/out/day05b day05b/input/*.txt
+run_and_succeed_with_expected_outputs day06a/out/day06a day06a/input/*.txt
 report
