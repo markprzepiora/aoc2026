@@ -56,11 +56,12 @@ run_and_succeed_with_expected_output() {
     local executable="$1"
     local input_file="$2"
     local expected_output_file="$2".expected
+    shift 2
     if [[ -f "$expected_output_file" ]]; then
         local expected_output=$(<"$expected_output_file")
-        run_and_succeed_with_output "$expected_output" "$executable" "$input_file"
+        run_and_succeed_with_output "$expected_output" "$executable" "$input_file" "$@"
     else
-        run "$executable" "$input_file"
+        run "$executable" "$input_file" "$@"
         assert_success
         if [[ $code -eq 0 ]]; then
             if [[ "$write_missing" == true ]]; then
@@ -156,4 +157,6 @@ run_and_succeed_with_expected_outputs day04b/out/day04b day04b/input/*.txt
 run_and_succeed_with_expected_outputs day05a/out/day05a day05a/input/*.txt
 run_and_succeed_with_expected_outputs day05b/out/day05b day05b/input/*.txt
 run_and_succeed_with_expected_outputs day06a/out/day06a day06a/input/*.txt
+run_and_succeed_with_expected_output  day06b/out/day06b day06b/input/example.txt 11 20  10 22  12 20  7
+run_and_succeed_with_expected_output  day06b/out/day06b day06b/input/input.txt   47 30  29 59  56 35  2026
 report
