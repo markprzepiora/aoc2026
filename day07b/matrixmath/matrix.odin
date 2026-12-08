@@ -1,6 +1,5 @@
 package matrixmath
 
-import "core:fmt"
 import "core:mem"
 
 Matrix :: struct {
@@ -26,13 +25,6 @@ get :: proc(m: Matrix, row: int, col: int) -> f32 {
 
 set :: proc(m: Matrix, row: int, col: int, value: f32) {
 	m.data[row * m.cols + col] = value
-}
-
-set_row :: proc(m: Matrix, row: int, values: []f32) {
-	assert(len(values) == m.cols)
-	for val, col in values {
-		set(m, row, col, val)
-	}
 }
 
 scale_row :: proc(m: Matrix, row: int, factor: f32) {
@@ -65,20 +57,6 @@ row_with_nonzero_in_col :: proc(m: Matrix, col: int, row_or_after: int = 0) -> (
 	return 0, false
 }
 
-print :: proc(m: Matrix) {
-	for row in 0 ..< m.rows {
-		fmt.printf("[ ")
-		for col in 0 ..< m.cols {
-			fmt.printf("{}", get(m, row, col))
-			if col != m.cols - 1 {
-				fmt.printf(", ")
-			} else {
-				fmt.printf("] \n")
-			}
-		}
-	}
-}
-
 gaussian_elim :: proc(m: Matrix) {
 	row := 0
 	col := 0
@@ -107,41 +85,5 @@ gaussian_elim :: proc(m: Matrix) {
 
 		row += 1
 		col += 1
-	}
-}
-
-gaussian_elim2 :: proc(m: Matrix) {
-	row := 0
-	col := 0
-	nonzero_row, ok := row_with_nonzero_in_col(m, col, row)
-	if !ok {
-		fmt.eprintf("ERROR: no nonzero value in col {}\n", col)
-	}
-	swap_rows(m, row, nonzero_row)
-	scale_row(m, row, 1.0 / get(m, row, col))
-	for other_row in 0 ..< m.rows {
-		if row != other_row {
-			val := get(m, other_row, col)
-			if val != 0 {
-				add_row_multiple(m, other_row, row, -val)
-			}
-		}
-	}
-
-	row += 1
-	col += 1
-	nonzero_row, ok = row_with_nonzero_in_col(m, col, row)
-	if !ok {
-		fmt.eprintf("ERROR: no nonzero value in col {}\n", col)
-	}
-	swap_rows(m, row, nonzero_row)
-	scale_row(m, row, 1.0 / get(m, row, col))
-	for other_row in 0 ..< m.rows {
-		if row != other_row {
-			val := get(m, other_row, col)
-			if val != 0 {
-				add_row_multiple(m, other_row, row, -val)
-			}
-		}
 	}
 }

@@ -65,7 +65,7 @@ parser_parse_all :: proc(p: ^Parser, instr: ^Instructions) -> bool {
 
 parser_next :: proc(p: ^Parser, instr: ^Instructions) -> (ok: bool) {
 	name_token := parser_next_token(p, .Ident) or_return
-	is_token := parser_next_token(p, .Ident, "is") or_return
+	parser_next_token(p, .Ident, "is") or_return
 
 	next_token := parser_next_token(p) or_return
 	switch next_token.text {

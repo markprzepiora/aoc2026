@@ -64,7 +64,6 @@ graph_set_node_positions :: proc(graph: Graph) -> (err: FindCenterError) {
 
 	// completely sweep an edge
 	corner_node_index := graph_sweep_edge(graph) or_return
-	corner_node := &graph.nodes[corner_node_index]
 
 	// completely sweep all the lines before the other edge
 	last_edge_node_index := corner_node_index
@@ -122,7 +121,6 @@ graph_sweep_line :: proc(
 	// number of nodes inside the sweep line, excluding the corners
 	repeat_times := (width - 2)
 	last_node_index := start_node_idx
-	last_node := &graph.nodes[last_node_index]
 
 	// find all the "inside" nodes along the edge
 	for _ in 0 ..< repeat_times {
@@ -134,7 +132,7 @@ graph_sweep_line :: proc(
 		)
 		if !ok {return .MissingLineNode}
 		next_node := &graph.nodes[next_node_index]
-		last_node = &graph.nodes[last_node_index]
+		last_node := &graph.nodes[last_node_index]
 		next_node.marked = true
 		next_node.pos = last_node.pos + {1, 0}
 		last_node_index = next_node_index

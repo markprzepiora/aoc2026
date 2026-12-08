@@ -104,7 +104,6 @@ graph_connect_nodes :: proc(graph: ^Graph, id1: int, id2: int) {
 graph_find_center_node :: proc(graph: Graph) -> (center_node_index: int, err: FindCenterError) {
 	// completely sweep an edge
 	corner_node_index := graph_sweep_edge(graph) or_return
-	corner_node := &graph.nodes[corner_node_index]
 
 	last_edge_node_index := corner_node_index
 	width := sqrt(len(graph.nodes))

@@ -8,7 +8,7 @@ main :: proc() {
 	defer delete(data)
 	parser := parser_init(string(data))
 	instr := Instructions{}
-	ok := parser_parse_all(&parser, &instr)
+	parser_parse_all(&parser, &instr)
 	target_name := target_name_from_args()
 	x, y, solver_ok := solve_instructions(instr, target_name)
 	if solver_ok {

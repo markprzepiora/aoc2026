@@ -25,7 +25,7 @@ main :: proc() {
 			fmt.eprintf("ERROR: unexpected line {}\n", line)
 			os.exit(1)
 		}
-		existing_count, ok := count_map[n]
+		_, ok := count_map[n]
 		if !ok {
 			count_map[n] = 1
 		} else {

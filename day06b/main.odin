@@ -15,7 +15,7 @@ Config :: struct {
 main :: proc() {
 	data := data_from_args()
 	defer delete(data)
-	graph, ok := graph_load(data)
+	graph, _ := graph_load(data)
 	config := config_from_args()
 
 	err := graph_set_node_positions(graph)

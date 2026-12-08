@@ -22,7 +22,6 @@ main :: proc() {
 	counts := [6]int{}
 
 	loop: for char in it {
-		next: int
 		switch char {
 		case 'r':
 			counts[0] += 1

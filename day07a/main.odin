@@ -3,23 +3,16 @@ package main
 import "core:fmt"
 import "core:os"
 
-Config :: struct {
-	p1_actual_pos: [2]f32,
-	p2_actual_pos: [2]f32,
-	p3_actual_pos: [2]f32,
-	query_id:      int,
-}
-
 main :: proc() {
 	data := data_from_args()
 	defer delete(data)
 	parser := parser_init(string(data))
 
 	instr := Instructions{}
-	ok := parser_parse_all(&parser, &instr)
+	parser_parse_all(&parser, &instr)
 
 	shovel_index := instr_add_location(&instr, "SHOVEL")
-	shovel_pos, ok2 := instr_eval(&instr, shovel_index)
+	shovel_pos, _ := instr_eval(&instr, shovel_index)
 	fmt.printf("{},{}\n", shovel_pos.x, shovel_pos.y)
 }
 

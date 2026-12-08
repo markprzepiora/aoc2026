@@ -44,14 +44,6 @@ op_apply :: proc(op: Op, val: int) -> int {
 	unreachable()
 }
 
-op_apply_many :: proc(ops: []Op, val: int) -> int {
-	val := val
-	for op in ops {
-		val = op_apply(op, val)
-	}
-	return val
-}
-
 op_apply_append :: proc(op: OpAppend, val: int) -> int {
 	assert(0 <= op.val && op.val <= 9)
 	return val * 10 + op.val

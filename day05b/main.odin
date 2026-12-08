@@ -13,7 +13,7 @@ main :: proc() {
 	parser := parser_init(str)
 	defer parser_delete(parser)
 
-	ops, ok := parser_parse_all(&parser)
+	ops, _ := parser_parse_all(&parser)
 	defer delete(ops)
 
 	reachable_map: ReachableMap
