@@ -160,4 +160,5 @@ run_and_succeed_with_expected_outputs day06a/out/day06a day06a/input/*.txt
 run_and_succeed_with_expected_output  day06b/out/day06b day06b/input/example.txt 11 20  10 22  12 20  7
 run_and_succeed_with_expected_output  day06b/out/day06b day06b/input/input.txt   47 30  29 59  56 35  2026
 run_and_succeed_with_expected_outputs day07a/out/day07a day07a/input/*.txt
+run_and_succeed_with_expected_outputs day07b/out/day07b day07b/input/*.txt
 report
